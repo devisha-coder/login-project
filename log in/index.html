@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html >
+<head>
+    <title>Log in</title>
+    <style>
+        body{
+            background-color: aqua;
+        }
+        h2{
+            text-align: center;
+            font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+            font-size: 70px;
+        }
+        .card{
+            text-align: center;
+            font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+        }
+        button{
+            padding: 10px 20px;
+            border: 20px;
+            background: rgb(0, 0, 0);
+            color:white;
+            border-radius: 70px;
+            cursor: pointer;
+         }
+        #result{
+            text-align: center;
+            font-size: xx-large;
+            border-radius: 70px;
+        }
+        .card1{
+            text-align: center;
+            color: antiquewhite;
+            border-radius: 70px;
+            border-color: black;
+        }
+    </style>
+</head>
+<body>
+<h2>Log In Form</h2>
+<div class="card">
+   <input type="text" id="username" placeholder="Enter username"><br><br>
+   <input type="text" id="password" placeholder="Enter password"><br><br>
+</div>
+<div class="card1"
+    <button onclick="login()">Login</button>
+</div>
+<p id="result"> </p>
+<script>
+function login(){
+let user =
+document.getElementById("username").value;
+let pass = 
+document.getElementById("password").value;
+fetch("http://127.0.0.1:5000/login",{
+method:"POST",
+headers:{
+"Content-Type": "application/json"
+},
+body:JSON.stringify({
+username: user,
+password: pass
+
+})
+})
+.then(res => res.json())
+.then(data =>{
+document.getElementById("result").innerText = data.message;
+})
+.catch(err => console.log(err));
+}
+</script>
+</body>
+</html>
